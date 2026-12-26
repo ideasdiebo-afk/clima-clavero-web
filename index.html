@@ -217,8 +217,13 @@
     /* Screenshots gallery */
     .shots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .shots-grid {
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      }
     }
     .shot-card {
       background: var(--card);
@@ -496,9 +501,7 @@
           <a class="btn btn-secondary" href="#instalar">Cómo instalar en 3 pasos</a>
         </div>
         <div class="hero-meta">
-          <span id="versionBadge">Versión oficial v1.0.0</span>
-          <span>• Android 7.0 o superior</span>
-          <span>• ~22 MB</span>
+          <span>Android 7.0 o superior</span>
           <span>• Sin cuenta ni publicidad</span>
         </div>
       </div>
@@ -595,7 +598,7 @@
             <div class="step">
               <div class="step-num">1</div>
               <h3>Descargá el APK oficial</h3>
-              <p>Tocá el botón <strong>Descargar ClimaClavero.apk</strong> y esperá unos segundos a que baje (~22 MB).</p>
+              <p>Tocá el botón <strong>Descargar ClimaClavero.apk</strong> y esperá unos segundos a que se descargue.</p>
             </div>
             <div class="step">
               <div class="step-num">2</div>
@@ -714,13 +717,11 @@
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("open"); });
 
-    // Leer automáticamente el último Release publicado en GitHub
+    // Actualizar automáticamente los botones de descarga al último Release publicado en GitHub
     fetch("https://api.github.com/repos/ideasdiebo-afk/clima-clavero-web/releases/latest")
       .then(r => r.ok ? r.json() : null)
       .then(data => {
-        if (!data || !data.tag_name) return;
-        const badge = document.getElementById("versionBadge");
-        badge.textContent = "Versión oficial " + data.tag_name;
+        if (!data) return;
         const apkAsset = (data.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
         if (apkAsset && apkAsset.browser_download_url) {
           document.getElementById("heroDownloadBtn").href = apkAsset.browser_download_url;
