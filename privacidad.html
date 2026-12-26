@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Clima Clavero</title>
+  <link rel="icon" type="image/png" href="img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b141c;
+      --card: rgba(20, 34, 46, 0.88);
+      --border: rgba(118, 193, 227, 0.18);
+      --text: #eef5f8;
+      --muted: #9eb4c2;
+      --bright: #76c1e3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(29, 92, 122, 0.36), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 16px 54px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .back {
+      display: inline-block;
+      color: var(--bright);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    h1, h2 { font-family: 'Outfit', sans-serif; }
+    h1 { font-size: 2rem; margin-bottom: 6px; }
+    .date { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+    h2 { font-size: 1.2rem; color: var(--bright); margin: 22px 0 8px; }
+    p, li { color: var(--muted); font-size: 0.96rem; margin-bottom: 8px; }
+    ul { padding-left: 20px; }
+    a { color: var(--bright); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Volver a Clima Clavero</a>
+    <article class="card">
+      <h1>Política de Privacidad</h1>
+      <p class="date">Clima Clavero · Última actualización: 26 de diciembre de 2026</p>
+
+      <p>
+        <strong>Clima Clavero</strong> es una aplicación gratuita, independiente y sin publicidad creada para consultar el clima
+        de Mina Clavero y el Valle de Traslasierra (Córdoba, Argentina). Respetamos tu privacidad por completo.
+      </p>
+
+      <h2>1. Datos personales</h2>
+      <p>
+        La aplicación <strong>no solicita crear una cuenta</strong>, no pide inicio de sesión con Google, no recopila nombre,
+        correo, teléfono ni ubicación GPS automática, y no envía datos personales a servidores propios.
+      </p>
+
+      <h2>2. Almacenamiento local</h2>
+      <p>
+        Tus preferencias (localidad elegida, tema, unidades, umbrales de alertas, horario de silencio y diseño de widgets)
+        y el historial reciente de alertas se guardan únicamente en la memoria privada de tu teléfono.
+        Los cachés del mapa se mantienen aislados con <code>.nomedia</code> para que nunca aparezcan en tu galería.
+        Podés borrar todo en cualquier momento desde los ajustes del sistema o desinstalando la app.
+      </p>
+
+      <h2>3. Permisos que utiliza la app</h2>
+      <ul>
+        <li><strong>Internet y estado de red:</strong> para consultar pronósticos, mapa de radar y verificar nuevas versiones en GitHub Releases.</li>
+        <li><strong>Notificaciones (Android 13+):</strong> opcional, solo para mostrarte alertas meteorológicas locales.</li>
+        <li><strong>Inicio tras reinicio:</strong> para reprogramar los controles en segundo plano y mantener actualizados tus widgets 4×2.</li>
+        <li><strong>Alarmas exactas (cuando aplica):</strong> para ocultar automáticamente la prueba visual del widget a los 2 minutos.</li>
+      </ul>
+
+      <h2>4. Servicios de terceros consultados</h2>
+      <p>Para mostrar información meteorológica en tiempo real, la app realiza consultas públicas directas a:</p>
+      <ul>
+        <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (pronóstico y calidad del aire CAMS)</li>
+        <li><a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar animado de precipitaciones)</li>
+        <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> (cartografía base del valle)</li>
+        <li><a href="https://api.github.com/" target="_blank" rel="noopener">GitHub Releases</a> (verificación de nueva versión de la app)</li>
+      </ul>
+
+      <h2>5. Contacto</h2>
+      <p>
+        Creador y responsable: <strong>Diego Antonio Beragua</strong> · Colaborador: <strong>Lautaro Benjamín Villarreal</strong><br />
+        Mina Clavero, Córdoba, Argentina · <a href="mailto:ideasdiebo@gmail.com">ideasdiebo@gmail.com</a>
+      </p>
+    </article>
+  </div>
+</body>
+</html>

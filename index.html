@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clima Clavero — El clima real de Mina Clavero y Traslasierra</title>
+  <meta name="description" content="Descargá gratis Clima Clavero para Android: pronóstico 48 h y 5 días, ríos y Altas Cumbres, radar en vivo, alertas SMN, calidad del aire y widgets 4x2 con reloj." />
+  <link rel="icon" type="image/png" href="img/icon.png" />
+  <meta property="og:title" content="Clima Clavero — Mina Clavero y Valle de Traslasierra" />
+  <meta property="og:description" content="App gratuita para Android, sin anuncios y sin cuenta. Pronóstico 48 h, ríos y Altas Cumbres, radar en vivo y widgets 4x2." />
+  <meta property="og:image" content="https://ideasdiebo-afk.github.io/clima-clavero-web/img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b141c;
+      --bg-soft: #101c26;
+      --card: rgba(20, 34, 46, 0.86);
+      --border: rgba(118, 193, 227, 0.16);
+      --text: #eef5f8;
+      --muted: #9eb4c2;
+      --river: #1d5c7a;
+      --river-bright: #76c1e3;
+      --amber: #e5a14d;
+      --sage: #5ca67c;
+      --whatsapp: #25d366;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(29, 92, 122, 0.42), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(229, 161, 77, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 80%, rgba(62, 107, 82, 0.16), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 100% - 32px);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 20, 28, 0.78);
+      border-bottom: 1px solid rgba(118, 193, 227, 0.12);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .pill-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 161, 77, 0.42);
+      background: rgba(229, 161, 77, 0.12);
+      color: #f6cc8d;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 44px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(118, 193, 227, 0.28);
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(29, 92, 122, 0.28);
+      border: 1px solid rgba(118, 193, 227, 0.32);
+      color: var(--river-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--river-bright), #e8b36b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p.lead {
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ecc07b, #d58f38);
+      color: #161108;
+      box-shadow: 0 12px 28px rgba(213, 143, 56, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #06210f;
+    }
+    .hero-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .section-kicker {
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Screenshots gallery */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
+    }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(118, 193, 227, 0.45);
+    }
+    .shot-card img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      aspect-ratio: 9 / 20;
+      object-fit: cover;
+      object-position: top;
+      margin-bottom: 10px;
+      background: #0a1016;
+    }
+    .shot-card strong { display: block; font-size: 0.94rem; }
+    .shot-card span { color: var(--muted); font-size: 0.8rem; }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .feat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(118, 193, 227, 0.14);
+      border: 1px solid rgba(118, 193, 227, 0.24);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    .feat-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .feat-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Install card */
+    .install-panel {
+      background: linear-gradient(155deg, rgba(22, 42, 58, 0.92), rgba(14, 26, 36, 0.94));
+      border: 1px solid rgba(118, 193, 227, 0.28);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 26px 0 28px;
+      text-align: left;
+    }
+    .step {
+      background: rgba(11, 20, 28, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #161108;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .step h3 { font-size: 1rem; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 0.88rem; }
+    .trust-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 0.85rem;
+      color: #8fd3b0;
+    }
+    .xiaomi-tip {
+      margin: 18px auto 0;
+      max-width: 720px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: rgba(11, 20, 28, 0.45);
+      border: 1px dashed rgba(118, 193, 227, 0.25);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    /* Share QR */
+    .share-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      justify-content: center;
+    }
+    .qr-box {
+      text-align: center;
+    }
+    .qr-box img {
+      width: 196px;
+      height: 196px;
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 10px;
+      border: 2px solid rgba(118, 193, 227, 0.35);
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .qr-url {
+      color: var(--river-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .share-copy {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+    .share-copy h2 { font-size: 1.7rem; margin-bottom: 8px; }
+    .share-copy p { color: var(--muted); margin-bottom: 18px; }
+    .share-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(118, 193, 227, 0.14);
+      padding: 32px 0 46px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .footer-box {
+      background: rgba(16, 28, 38, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .footer-box strong { color: var(--text); }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .footer-links a {
+      color: var(--river-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 10, 14, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 90vh;
+      max-width: 92vw;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox button {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--river);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 38px; }
+      .share-panel { padding: 22px; }
+      .install-panel { padding: 26px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="img/icon.png" alt="Ícono de Clima Clavero" />
+        <span>Clima Clavero</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#capturas">Capturas</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#compartir">Compartir</a>
+      </nav>
+      <span class="pill-badge">Android · Gratis · Sin anuncios</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img class="hero-icon" src="img/icon.png" alt="Clima Clavero" />
+        <div>
+          <span class="eyebrow">Mina Clavero · Valle de Traslasierra · Córdoba</span>
+        </div>
+        <h1>El clima real de <span>Traslasierra</span> en tu pantalla.</h1>
+        <p class="lead">
+          Pronóstico por hora de 48 h y 5 días, aviso de posible crecida de ríos y estado de Altas Cumbres,
+          radar animado en vivo, alertas SMN y widgets 4×2 con reloj digital y acceso directo a tu alarma.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="heroDownloadBtn" href="https://github.com/ideasdiebo-afk/clima-clavero-web/releases/latest/download/ClimaClavero.apk">
+            ⬇ Descargar ClimaClavero.apk (Gratis)
+          </a>
+          <a class="btn btn-secondary" href="#instalar">Cómo instalar en 3 pasos</a>
+        </div>
+        <div class="hero-meta">
+          <span id="versionBadge">Versión oficial v1.0.0</span>
+          <span>• Android 7.0 o superior</span>
+          <span>• ~22 MB</span>
+          <span>• Sin cuenta ni publicidad</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="capturas">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Capturas reales</div>
+          <h2>Así se ve Clima Clavero por dentro</h2>
+          <p>Tocá cualquier pantalla para ampliarla. Interfaz serrana clara/oscura pensada para leer en un segundo.</p>
+        </div>
+        <div class="shots-grid">
+          <figure class="shot-card" data-full="img/hoy.jpg">
+            <img src="img/hoy.jpg" alt="Pantalla Hoy con gráfico de 48 horas" loading="lazy" />
+            <strong>Hoy y próximas 48 h</strong>
+            <span>Curva térmica, lluvia y compartir</span>
+          </figure>
+          <figure class="shot-card" data-full="img/sierra.jpg">
+            <img src="img/sierra.jpg" alt="Estado de ríos, Altas Cumbres y visibilidad" loading="lazy" />
+            <strong>Ríos y Altas Cumbres</strong>
+            <span>Visibilidad en metros y calidad del aire</span>
+          </figure>
+          <figure class="shot-card" data-full="img/pronostico.jpg">
+            <img src="img/pronostico.jpg" alt="Pronóstico extendido de 5 días" loading="lazy" />
+            <strong>Pronóstico 5 días</strong>
+            <span>Hoy y próximos 5 días desplegables</span>
+          </figure>
+          <figure class="shot-card" data-full="img/radar.jpg">
+            <img src="img/radar.jpg" alt="Mapa radar animado de Traslasierra" loading="lazy" />
+            <strong>Radar en vivo</strong>
+            <span>4 capas en 9 localidades del valle</span>
+          </figure>
+          <figure class="shot-card" data-full="img/widget.jpg">
+            <img src="img/widget.jpg" alt="Personalizador de widget 4x2 con reloj" loading="lazy" />
+            <strong>Widgets 4×2 con reloj</strong>
+            <span>Fondo Clima y hora + aviso superior</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="funciones">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Todo lo que incluye</div>
+          <h2>Pensada específicamente para la sierra</h2>
+          <p>9 localidades de Traslasierra con datos reales de Open-Meteo, CAMS, RainViewer, OpenStreetMap y referencia SMN.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feat-card">
+            <div class="feat-icon">🌧️</div>
+            <h3>Pronóstico 48 h y 5 días</h3>
+            <p>Gráfico visual de temperatura y probabilidad de lluvia para las próximas 48 horas, más detalle desplegable de UV, sol y ráfagas.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon">⛰️</div>
+            <h3>Ríos y Altas Cumbres</h3>
+            <p>Aviso automático de posible crecida por lluvias en las cabeceras y estado del camino de Altas Cumbres (heladas, neblina, viento y tormenta).</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon">🗺️</div>
+            <h3>Radar animado en 4 capas</h3>
+            <p>Seguí tormentas con RainViewer y cambiá entre Radar, Temperatura, Viento y Calidad del aire en Mina Clavero, Brochero, Nono, Villa Dolores y más.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon">🔔</div>
+            <h3>Alertas y silencio nocturno</h3>
+            <p>Notificaciones en segundo plano con horario configurable para silenciar solo las amarillas de noche. Las alertas naranjas y rojas suenan siempre.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon">🕒</div>
+            <h3>Widgets 4×2 con alarma</h3>
+            <p>Dos diseños (Actual + Reloj y 5 Días + Reloj) con fondo dinámico según el clima y la hora. Tocar el reloj abre directo la alarma del celular.</p>
+          </article>
+          <article class="feat-card">
+            <div class="feat-icon">🛡️</div>
+            <h3>Privacidad y cero anuncios</h3>
+            <p>Sin cuentas, sin GPS obligatorio, sin publicidad y sin guardar fotos ni datos en servidores propios. Los cachés quedan privados con .nomedia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalar">
+      <div class="container">
+        <div class="install-panel">
+          <div class="section-kicker">Instalación directa</div>
+          <h2>Cómo instalar Clima Clavero en 20 segundos</h2>
+          <p style="color: var(--muted); max-width: 600px; margin: 8px auto 0;">
+            No necesitás Google Play ni crear una cuenta. Y cuando salga una nueva versión, la app te avisa sola para actualizar encima sin perder tus ajustes.
+          </p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <h3>Descargá el APK oficial</h3>
+              <p>Tocá el botón <strong>Descargar ClimaClavero.apk</strong> y esperá unos segundos a que baje (~22 MB).</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <h3>Abrilo e instalá</h3>
+              <p>Tocá el archivo descargado. Si Android consulta la primera vez, habilitá <em>Permitir desde esta fuente</em> y tocá <strong>Instalar</strong>.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <h3>Activá alertas y widget</h3>
+              <p>Elegí tu localidad, aceptá las notificaciones y agregá el <strong>Widget 4×2</strong> en tu pantalla de inicio.</p>
+            </div>
+          </div>
+          <a class="btn btn-primary" id="installDownloadBtn" href="https://github.com/ideasdiebo-afk/clima-clavero-web/releases/latest/download/ClimaClavero.apk">
+            ⬇ Descargar ClimaClavero.apk ahora
+          </a>
+          <div class="trust-row">
+            <span>✓ 100% gratis y sin publicidad</span>
+            <span>✓ Aviso automático de actualizaciones</span>
+            <span>✓ Sin registro ni permisos innecesarios</span>
+          </div>
+          <div class="xiaomi-tip">
+            <strong>¿Usás Xiaomi / Redmi (HyperOS)?</strong> Para que las alertas lleguen puntuales, entrá a la información de la app → <em>Ahorro de batería</em> → <strong>Sin restricciones</strong> y activá <strong>Inicio automático</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compartir">
+      <div class="container">
+        <div class="share-panel">
+          <div class="qr-box">
+            <img src="img/qr-clima-clavero.png" alt="Código QR oficial de Clima Clavero" />
+            <div class="qr-url">ideasdiebo-afk.github.io/clima-clavero-web</div>
+          </div>
+          <div class="share-copy">
+            <h2>Compartila con vecinos y viajeros</h2>
+            <p>Escaneá el código QR desde otro celular o enviá el enlace por WhatsApp para que también sigan el clima, el radar y el estado de los ríos en Traslasierra.</p>
+            <div class="share-buttons">
+              <a class="btn btn-whatsapp" target="_blank" rel="noopener"
+                 href="https://wa.me/?text=Descarg%C3%A1%20gratis%20Clima%20Clavero%20(Mina%20Clavero%20y%20Traslasierra%2C%20sin%20anuncios)%3A%20https%3A%2F%2Fideasdiebo-afk.github.io%2Fclima-clavero-web%2F">
+                Compartir por WhatsApp
+              </a>
+              <button class="btn btn-secondary" type="button" id="copyLinkBtn">Copiar enlace</button>
+              <a class="btn btn-secondary" target="_blank" rel="noopener"
+                 href="https://github.com/ideasdiebo-afk/clima-clavero-web/releases">
+                Ver versiones en GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-box">
+        <p><strong>Clima Clavero</strong> · Valle de Traslasierra, Córdoba</p>
+        <p style="margin-top: 8px;">
+          <strong>Creador y responsable:</strong> Diego Antonio Beragua<br />
+          <strong>Colaborador:</strong> Lautaro Benjamín Villarreal<br />
+          <strong>Origen:</strong> Mina Clavero, Córdoba, Argentina<br />
+          <strong>Contacto:</strong> <a href="mailto:ideasdiebo@gmail.com" style="color: var(--river-bright);">ideasdiebo@gmail.com</a>
+        </p>
+        <div class="footer-links">
+          <a href="privacidad.html">Política de Privacidad</a>
+          <a href="#instalar">Guía de instalación</a>
+          <a href="https://github.com/ideasdiebo-afk/clima-clavero-web/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        </div>
+      </div>
+      <div class="footer-box">
+        <p><strong>Aviso legal y fuentes de datos</strong></p>
+        <p style="margin-top: 8px;">
+          Clima Clavero es una aplicación independiente y gratuita. No está afiliada ni avalada oficialmente por el SMN ni organismos gubernamentales.
+          Datos provistos por Open-Meteo, Copernicus CAMS, RainViewer y OpenStreetMap; enlace directo a alertas oficiales en smn.gob.ar/alertas.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <button type="button" id="closeLightbox" aria-label="Cerrar">×</button>
+    <img id="lightboxImg" src="" alt="Captura ampliada" />
+  </div>
+  <div class="toast" id="toast">Enlace copiado</div>
+
+  <script>
+    const PAGE_URL = "https://ideasdiebo-afk.github.io/clima-clavero-web/";
+    const copyBtn = document.getElementById("copyLinkBtn");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PAGE_URL);
+        showToast("Enlace copiado al portapapeles");
+      } catch {
+        prompt("Copiá este enlace:", PAGE_URL);
+      }
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.querySelectorAll(".shot-card").forEach(card => {
+      card.addEventListener("click", () => {
+        lightboxImg.src = card.dataset.full;
+        lightbox.classList.add("open");
+      });
+    });
+    document.getElementById("closeLightbox").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
+    // Leer automáticamente el último Release publicado en GitHub
+    fetch("https://api.github.com/repos/ideasdiebo-afk/clima-clavero-web/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.tag_name) return;
+        const badge = document.getElementById("versionBadge");
+        badge.textContent = "Versión oficial " + data.tag_name;
+        const apkAsset = (data.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+        if (apkAsset && apkAsset.browser_download_url) {
+          document.getElementById("heroDownloadBtn").href = apkAsset.browser_download_url;
+          document.getElementById("installDownloadBtn").href = apkAsset.browser_download_url;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
