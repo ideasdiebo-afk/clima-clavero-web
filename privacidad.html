@@ -60,35 +60,43 @@
         de Mina Clavero y el Valle de Traslasierra (Córdoba, Argentina). Respetamos tu privacidad por completo.
       </p>
 
-      <h2>1. Datos personales</h2>
+      <h2>1. Datos personales y estadísticas anónimas</h2>
       <p>
-        La aplicación <strong>no solicita crear una cuenta</strong>, no pide inicio de sesión con Google, no recopila nombre,
-        correo, teléfono ni ubicación GPS automática, y no envía datos personales a servidores propios.
+        Podés usar el pronóstico, las alertas, el radar y los widgets <strong>sin crear una cuenta</strong> y sin ubicación GPS.
+        Para conocer cuántas instalaciones activas y qué versiones se utilizan, la aplicación genera un código aleatorio anónimo
+        (sin nombre, sin correo ni datos personales) y envía un aviso diario con la versión instalada y la localidad seleccionada.
+      </p>
+      <p>
+        El inicio de sesión con Google es <strong>totalmente opcional</strong> y se solicita únicamente si decidís enviar un
+        mensaje directo desde <em>Buzón y soporte</em> (para evitar spam y poder responderte por correo).
       </p>
 
-      <h2>2. Almacenamiento local</h2>
+      <h2>2. Almacenamiento local y mensajes de soporte</h2>
       <p>
         Tus preferencias (localidad elegida, tema, unidades, umbrales de alertas, horario de silencio y diseño de widgets)
         y el historial reciente de alertas se guardan únicamente en la memoria privada de tu teléfono.
         Los cachés del mapa se mantienen aislados con <code>.nomedia</code> para que nunca aparezcan en tu galería.
-        Podés borrar todo en cualquier momento desde los ajustes del sistema o desinstalando la app.
+        Los mensajes enviados voluntariamente al <em>Buzón y soporte</em> se guardan en Firebase Firestore con reglas de seguridad
+        estrictas: solo el responsable del proyecto puede leerlos para responderte o resolver el reporte.
       </p>
 
       <h2>3. Permisos que utiliza la app</h2>
       <ul>
-        <li><strong>Internet y estado de red:</strong> para consultar pronósticos, mapa de radar y verificar nuevas versiones en GitHub Releases.</li>
+        <li><strong>Internet y estado de red:</strong> para consultar pronósticos, mapa de radar, estadísticas anónimas, buzón y nuevas versiones.</li>
         <li><strong>Notificaciones (Android 13+):</strong> opcional, solo para mostrarte alertas meteorológicas locales.</li>
         <li><strong>Inicio tras reinicio:</strong> para reprogramar los controles en segundo plano y mantener actualizados tus widgets 4×2.</li>
         <li><strong>Alarmas exactas (cuando aplica):</strong> para ocultar automáticamente la prueba visual del widget a los 2 minutos.</li>
       </ul>
 
       <h2>4. Servicios de terceros consultados</h2>
-      <p>Para mostrar información meteorológica en tiempo real, la app realiza consultas públicas directas a:</p>
+      <p>Para funcionar correctamente, la app utiliza:</p>
       <ul>
         <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (pronóstico y calidad del aire CAMS)</li>
         <li><a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar animado de precipitaciones)</li>
         <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> (cartografía base del valle)</li>
         <li><a href="https://api.github.com/" target="_blank" rel="noopener">GitHub Releases</a> (verificación de nueva versión de la app)</li>
+        <li><strong>Google Sheets (Apps Script):</strong> conteo anónimo de instalaciones, activos y versiones.</li>
+        <li><strong>Google Firebase (Auth y Firestore):</strong> solo si el usuario decide iniciar sesión para usar <em>Buzón y soporte</em>.</li>
       </ul>
 
       <h2>5. Contacto</h2>
